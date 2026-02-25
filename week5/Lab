@@ -1,0 +1,111 @@
+class    BoardingPass {
+    private String seatNumber, gate;
+    
+    public BoardingPass(String seat, String gate) {
+        this.seatNumber= seat;
+        this.gate = gate;
+    }
+    public String toString() {
+        return "Seat: " + seatNumber + ", Gate: " +gate;
+    }
+}
+class Flight {
+    private String flightID, destination;
+    private BoardingPass bp;
+    
+    public Flight(String id, String destination, String seat, String gate) {
+        this.flightID = id;
+        this.destination = destination;
+        this.bp = new BoardingPass(seat,gate);
+    }
+    public String toString() {
+        return "Flight " + flightID + " to " + destination + " | " +bp;
+    }
+}
+public class Main {
+    public static void main(String[] args) {
+        Flight f1 = new Flight("12345AD", "UZB", "35A","A5");
+        Flight f2 = new Flight("09876AD","USA","13A","B2");
+        
+        System.out.println(f1);
+        System.out.println(f2);
+    }
+}
+
+
+class SmartDevice {
+    private String brand;
+    private boolean isPowerOn;
+
+    public SmartDevice(String brand) {
+        this.brand = brand;
+    }
+    public String toString() {
+        return brand + " (" +(isPowerOn ? "ON" : "OFF") + ")";
+    }
+}
+
+class Hub<T> {
+    private T device;
+    public void storeDevice(T item) { device = item; }
+    public T getDevice() { return device; }
+    public void statusReport() {
+        System.out.println(device != null ? "Hub: " + device : "Hub empty");
+    }
+}
+
+public class Main2 {
+    public static void main(String[] args) {
+        SmartDevice light = new SmartDevice("Samsung");
+        SmartDevice thermo = new SmartDevice("Artel");
+
+        Hub<SmartDevice> hub1 = new Hub<>();
+        Hub<SmartDevice> hub2 = new Hub<>();
+
+        hub1.storeDevice(light);
+        hub2.storeDevice(thermo);
+
+        hub1.statusReport();
+        hub2.statusReport();
+
+        SmartDevice d = hub2.getDevice();
+        hub2.storeDevice(null);
+        System.out.println("Device still exists: " + d);
+
+    }
+}
+
+
+
+
+class Book {
+    private String title,author;
+
+    public Book(String title, String author) {
+        this.title = title;
+        this.author = author;
+    }
+    public String getTitle() { return title; }
+}
+class Professor {
+    private String name;
+
+    public Professor(String name) {
+        this.name = name;
+    }
+    public String getName() { return name; }
+}
+class LibrarySystem {
+    public void checkout(Professor p, Book b) {
+        System.out.println(p.getName() +" has checked out " + b.getTitle() + " for research.");
+    }
+}
+public class Main3 {
+    public static void main(String[] args) {
+        Professor prof = new Professor("Dr. Pinto");
+        Book book = new Book("Calculus","John Smith");
+
+        LibrarySystem library = new LibrarySystem();
+        library.checkout(prof, book);
+    }
+}
